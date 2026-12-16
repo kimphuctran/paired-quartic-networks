@@ -1,0 +1,30 @@
+# Graph envelope and a certified two-site counterexample
+
+Run from this directory with Python 3.12 and NumPy 2.3.5. The dense implementation is intended for small illustrative graphs. It does not time the native path solver.
+
+~~~sh
+python -B envelope.py
+python -B -m unittest -v test_envelope.py
+~~~
+
+The first command regenerates sweep.csv, examples.csv and rescue.json. The second runs checks on the two-site gap, the zero branch, the contact direction, the crossover and the scalar transition formula. The numerical solver assumes a connected attractive graph. It uses a right derivative at the contact threshold, absolute residual tolerance 2e-13, a spectral boundary window of 64 machine epsilons times a matrix scale and a contact boundary window of 1e-10. These are floating-point diagnostics. The counterexample includes separate proofs using fractions on dyadic proposals and exact rational model coefficients.
+
+## What the outputs mean
+
+In sweep.csv, j1 runs from 0.10 to 5.00 in steps of 0.01. Both sites have a=d=1 and b=2, with j2=4 and one edge of weight 0.1. The column relaxation is the convex envelope objective, while feasible_at_relaxed_h is the original objective evaluated at the same means and the optimal contrasts for those means. Their difference bounds the actual relaxation gap from above in exact arithmetic. Only the j1=0.5 row has a separately evaluated original solution in rescue.json. Neither the sweep residual nor the numerical diagnostics constitute a rigorous proof by themselves.
+
+The coordinates h1,h2 are nonnegative means, p1,p2 their squares, and q1,q2 are contact squares. high_count counts coordinates with p at least q. low_count counts coordinates with p strictly below q. The w columns give the envelope slopes and t gives the optimal contrasts at the reported means. iterations counts Newton updates from the constructed upper state. eig_min is the smallest eigenvalue of diag(theta)−J.
+
+To locate the unique switch let v be the positive square root of the common contact square and let y>v solve y times [g'(y²)−4] equal to 0.1v. The solution is unique since the left side is negative before g' reaches 4, then strictly increases to infinity. The transition is j1* = theta−0.1y/v, numerically 2.799410138255264. The root at h=(v,y) is positive and satisfies the envelope stationarity conditions. Every j1 in the sweep gives a unique positive relaxed solution since the second diagonal exceeds theta. Comparing the objectives for two j1 values shows that p1 is nondecreasing. Equality would imply the same optimizer for both objectives, contradicting stationarity in coordinate 1. Thus the transition is strict. The 270 sampled values through 2.79 have a gap and 221 sampled values from 2.80 satisfy contact.
+
+The three-site examples use off-diagonal weights 0.10, 0.08 and 0.07 on edges (1,2), (1,3) and (2,3). The two spectral boundary cases are defined symbolically by j=theta−(W u)/u, component by component, with W the off-diagonal matrix. For the aligned example u is the vector of square roots of q. For the unaligned example u is the vector of ones. The first has a nonzero original optimum coexisting with zero. The second has only the zero original optimum, although a nontrivial ray segment minimizes its relaxation. Rows represent floating-point evaluations of these formulas.
+
+## Exact bounds at j1 = 1/2
+
+The symmetric matrix has off-diagonal 1/10 and diagonal (1/2,4). The price bound is strictly inexact. To bound it from below, interpret the relaxed numerical means as dyadic rationals and form the exact prices w=(Jh)/h. For each price, put lambda=w−1 and c=1+3 lambda. The code checks c>6. The increasing root of cz−8z³=2 lies in [0,1/2] and precedes the branch endpoint. After 96 exact bisections the lower cost uses 12 times the fourth power of the left endpoint minus c times the square of the right endpoint minus lambda²/2. Compare with the zero-mean cost −5/2. To bound the optimal price value from above use a chord between zero and a rational approximation of the contact square at site 1. At the second site evaluate its original cost. Any trial contrast suffices for these upper estimates. Neither root equality nor exact contact of the numerical input is assumed.
+
+For the original optimum take nonnegative means since the edge is attractive. At the second site let eta be the positive square root on the high branch where g'(eta²)=4. The untilted cost g(p)−4p is minimized at eta², which exceeds one. A nonnegative neighboring mean only adds a nonincreasing linear tilt in that mean coordinate, so every aligned optimum satisfies h2≥eta. On h1≥0, h2≥eta the Hessian of the reduced energy is bounded below by twice M with M11=1/2, M22=1/4, M12=M21=−1/10. Indeed k1'≥1 by strong convexity of the joint site cost. For the second site k2'≥4+2 eta² g''(eta²)>4+1/4. The determinant of M is 23/200. Consequently for the exact reduced half-gradient R the global excess is at most R transposed times inverse M times R.
+
+After three original Newton updates from the relaxed means the code treats every candidate mean and contrast as an exact dyadic. Let s_i be the absolute contrast residual and r_i the absolute mean residual before recovering the exact contrast. Since d=1, the contrast error is at most s_i. The absolute reduced half-gradient is bounded by u_i=r_i+3 h_i s_i(2|t_i|+s_i). The code first proves h2>eta by checking h2>1 and 1+h2²+3(t2−s2)²>4 with t2>s2. The matrix inverse is entrywise positive. The final global excess bound is the sum of squared contrast residuals plus u transposed times inverse M times u. All calculations following candidate generation use rational arithmetic. The exact bounds are in rescue.json as numerator/denominator strings. Rounded displays are for convenience only.
+
+The archived original solution has certified excess below 8.402 times 10⁻³¹. The original optimum minus the best pair-price value is strictly between 0.0035798193330 and 0.0035798193331. The final gap assertion allows small differences in the floating-point proposals across platforms.

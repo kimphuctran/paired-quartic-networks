@@ -1,2 +1,37 @@
-# paired-quartic-networks
-Global optimization of paired quartic networks. Directed sum-of-squares certificates, Newton and DC algorithms, benchmarks and exact arithmetic checks.
+# Paired quartic networks
+
+Code and computational evidence for *Directed sum-of-squares certificates and Newton comparisons for paired quartic networks*.
+
+Kim Phuc Tran · Université de Lille, ENSAIT, ULR 2461 – GEMTEX, Roubaix, France · kim-phuc.tran@ensait.fr
+
+## Reproducing the results
+
+Use an unmodified extracted copy. The driver validates SHA-256 checksums and then works in a new temporary directory. The first command checks the archived certificates accessible with Python alone. The following two commands install the numerical dependencies and run the complete replay, including the native solvers. A recent Linux installation with make and a C++17 compiler is required for the native code. Run without Python optimization flags. The recorded environment used Python 3.12.16 and GCC 14.2.
+
+~~~sh
+python -B verify_all.py --stdlib
+python -m pip install -r requirements.txt
+python -B verify_all.py
+~~~
+
+Full replay rebuilds three shared libraries from source, checks 2,100 endpoints on 100 paths across three protocols and 225 additional endpoints in the coupling sweep, reproduces the summary statistics from original elapsed times, validates the other experiments, and regenerates the figures. Runtime measurements are observations. Replaying a bound cannot authenticate the original clock. To obtain new timings, run make and python -B compare.py in each of warm, cold and hybrid on a separate copy. The local instructions describe additional regeneration commands that overwrite tables. Use an unmodified archive when running the checksum driver.
+
+## Contents
+
+| Folder or file | Evidence |
+| --- | --- |
+| gain | Exact coefficient tests over the full parameter interval in Appendix A, the three-vertex example in Section 3.3 and regression tests |
+| envelope_demo | Contact equations, envelope Newton solver, 491-point sweep, two-sided rational enclosure of the strict gap |
+| gram | Directed three-variable sum of squares, integer Gram matrices, exact verification and optional numerical regeneration |
+| scale | Matched edges on connected networks of 10, 24 and 50 sites, local Gram SDPs, rational subdivision and timing records |
+| warm | Shared starting point and external scalar stopping threshold, six methods, and a three-method coupling sweep in coupling.py |
+| cold | Initialization and a common sufficient gap test inside each timed solve, six methods, no external threshold supplied |
+| hybrid | Separate comparison of nine schedules on exactly the same paths |
+| networks | Signed and unsigned grid, star and random networks, full stored trajectories through first DCA crossing |
+| asymmetric | Unequal pairs, triples, quartets, mixed sizes, both initializations and a dynamic program for signs |
+| bbtiny | Signed triangle and two-site gap, independent verification of spatial partitions with and without restricted price bounds |
+| pilot | Low-rank control with different tasks and computational environments |
+| verify_boundary.py | Rational counterexample to extending the trajectory order to exact-ray boosted DCA |
+| figures.py | Vector figures for the manuscript |
+
+Unless specified otherwise in a local note, floating-point coefficients in a certificate stand for the exact binary numbers saved in the file. The two-site example with edge 1/10 and the signed triangle use rational problem coefficients. Synthetic inputs and seeds are documented in the individual directories. No human subjects, personal records or industrial measurements were used. The article explains the use of generative AI in the mathematical and computational work.

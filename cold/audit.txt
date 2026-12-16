@@ -1,0 +1,6 @@
+original verified 120 cumulative endpoints
+fresh verified 360 cumulative endpoints
+corners verified 480 cumulative endpoints
+cluster verified 600 cumulative endpoints
+Maximum certified gap 1.989979010979490377E-7
+Rows differing from archived bounds, counts or objective 0
