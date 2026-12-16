@@ -1,8 +1,11 @@
 # Paired quartic networks
 
-Code and computational evidence for *Directed sum-of-squares certificates and Newton comparisons for paired quartic networks*.
+This repository contains the code, data and certificates for *Directed sum-of-squares certificates and Newton comparisons for paired quartic networks*.
 
-Kim Phuc Tran · Université de Lille, ENSAIT, ULR 2461 – GEMTEX, Roubaix, France · kim-phuc.tran@ensait.fr
+Kim Phuc Tran · [kim-phuc.tran@ensait.fr](mailto:kim-phuc.tran@ensait.fr)
+
+1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
+2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
 
 ## Reproducing the results
 
@@ -14,7 +17,7 @@ python -m pip install -r requirements.txt
 python -B verify_all.py
 ~~~
 
-Full replay rebuilds three shared libraries from source, checks 2,100 endpoints on 100 paths across three protocols and 225 additional endpoints in the coupling sweep, reproduces the summary statistics from original elapsed times, validates the other experiments, and regenerates the figures. Runtime measurements are observations. Replaying a bound cannot authenticate the original clock. To obtain new timings, run make and python -B compare.py in each of warm, cold and hybrid on a separate copy. The local instructions describe additional regeneration commands that overwrite tables. Use an unmodified archive when running the checksum driver.
+Full replay rebuilds three shared libraries from source, checks 2,100 endpoints on 100 paths across three protocols and 225 additional endpoints in the coupling sweep, reproduces the summary statistics from original elapsed times, validates the other experiments, and regenerates the figures. To measure elapsed times on your computer, run make and python -B compare.py in each of warm, cold and hybrid on a separate copy. The local instructions describe additional regeneration commands that overwrite tables. Use an unmodified archive when running the checksum driver.
 
 ## Contents
 
@@ -34,4 +37,4 @@ Full replay rebuilds three shared libraries from source, checks 2,100 endpoints 
 | verify_boundary.py | Rational counterexample to extending the trajectory order to exact-ray boosted DCA |
 | figures.py | Vector figures for the manuscript |
 
-Unless specified otherwise in a local note, floating-point coefficients in a certificate stand for the exact binary numbers saved in the file. The two-site example with edge 1/10 and the signed triangle use rational problem coefficients. Synthetic inputs and seeds are documented in the individual directories. No human subjects, personal records or industrial measurements were used. The article explains the use of generative AI in the mathematical and computational work.
+Unless specified otherwise in a local note, floating-point coefficients in a certificate stand for the exact binary numbers saved in the file. The two-site example with edge 1/10 and the signed triangle use rational problem coefficients. Synthetic inputs and seeds are documented in the individual directories. No human subjects, personal records or industrial measurements were used.
