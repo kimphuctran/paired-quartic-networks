@@ -7,6 +7,16 @@ Kim Phuc Tran · [kim-phuc.tran@ensait.fr](mailto:kim-phuc.tran@ensait.fr)
 1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
 2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
 
+## Results dashboard
+
+[Open the offline dashboard](docs/results-dashboard.html) after cloning or downloading the repository. The report runs in a local browser without a server.
+
+![Running results dashboard](docs/images/interface.webp)
+
+The numerical timing view and the convexification view render the existing PDF figures without changing the source experiments. For exact reproduction of a previously distributed archive, use its original Git revision; the documentation hashes on this branch account for the preview additions.
+
+[Convexification figure (PDF)](Fig1.pdf) · [Newton comparison (PDF)](Fig2.pdf)
+
 ## Reproducing the results
 
 Use an unmodified extracted copy. The driver validates SHA-256 checksums and then works in a new temporary directory. The first command checks the archived certificates accessible with Python alone. The following two commands install the numerical dependencies and run the complete replay, including the native solvers. A recent Linux installation with make and a C++17 compiler is required for the native code. Run without Python optimization flags. The recorded environment used Python 3.12.16 and GCC 14.2.
