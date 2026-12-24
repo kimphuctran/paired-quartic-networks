@@ -1,5 +1,7 @@
 # Paired quartic networks
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 This repository contains the code, data and certificates for *Directed sum-of-squares certificates and Newton comparisons for paired quartic networks*.
 
 Kim Phuc Tran · [kim-phuc.tran@ensait.fr](mailto:kim-phuc.tran@ensait.fr)
